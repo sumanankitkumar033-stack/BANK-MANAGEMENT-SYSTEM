@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Java Bank - UI Enhanced</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+  <!-- SheetJS -->
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>🌟 Java Bank System 🌟</h1>
+
+    <div class="form-group">
+      <select id="actionSelector">
+        <option value="create">Create Account</option>
+        <option value="deposit">Deposit Money</option>
+        <option value="withdraw">Withdraw Money</option>
+        <option value="balance">Check Balance</option>
+      </select>
+    </div>
+
+    <div class="form-area">
+      <input type="text" id="accountNumber" placeholder="Account Number (5 digits)" />
+      <input type="text" id="holderName" placeholder="Account Holder Name (Create Only)" />
+      <input type="number" id="amount" placeholder="Amount" />
+      <button onclick="handleAction()">Submit</button>
+    </div>
+
+    <div class="output" id="outputBox"></div>
+
+    <h3>📜 Transaction History</h3>
+    <input type="text" id="filterAccount" placeholder="Filter by Account Number" oninput="updateHistoryTable()" />
+    <div class="history">
+      <table id="historyTable">
+        <thead>
+          <tr><th>Type</th><th>Account</th><th>Amount</th><th>Time</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="export-buttons">
+      <button onclick="exportPDF()">📤 Export PDF</button>
+      <button onclick="exportExcel()">📥 Export Excel</button>
+      <button onclick="window.print()">🖨️ Print</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
